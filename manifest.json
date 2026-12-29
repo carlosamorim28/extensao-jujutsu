@@ -1,0 +1,13 @@
+{
+  "name": "Jujutsu Impact V5",
+  "version": "1.0.0",
+  "manifest_version": 1,
+  "description": "Arena de técnicas amaldiçoadas e expansões de domínio.",
+  "action": {
+    "title": "Jujutsu Impact",
+    "icon": "/jujutsu-impact/icon.svg",
+    "popover": "/jujutsu-impact/index.html",
+    "height": 650,
+    "width": 1000
+  }
+}
