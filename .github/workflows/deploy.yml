@@ -25,6 +25,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
+      - name: Baixar arquivos do repositório
+        uses: actions/checkout@v6
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
 
@@ -39,7 +41,12 @@ jobs:
         run: |
           test -s site/index.html
           ls -lh site/index.html
-
+          
+      - name: Adicionar extensão Owlbear
+        run: |
+          cp manifest.json site/
+          cp icon.svg site/
+          
       - name: Preparar publicação
         uses: actions/upload-pages-artifact@v4
         with:
