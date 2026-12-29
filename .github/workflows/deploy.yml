@@ -1,0 +1,50 @@
+name: Deploy Jujutsu Impact
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Baixar jogo
+        run: |
+          mkdir -p site
+          curl -fL --retry 3 \
+            "https://github.com/${{ github.repository }}/releases/latest/download/index.html" \
+            -o site/index.html
+
+      - name: Verificar arquivo
+        run: |
+          test -s site/index.html
+          ls -lh site/index.html
+
+      - name: Preparar publicação
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./site
+
+      - name: Publicar jogo
+        id: deployment
+        uses: actions/deploy-pages@v4
